@@ -1,8 +1,68 @@
 # Favorita demand forecasting and replenishment
 
+**BAN6800 Business Analytics Capstone, Nexford University. Jean Jacques Roger Ikuzwe.**
+Modules 1 to 4: vision, project plan, data pipeline, and predictive model development
+and validation.
+
 Sixteen-day sales forecasts with calibrated uncertainty for 54 stores and 33 product
 families, converted into recommended order quantities through the newsvendor critical
 ratio. Academic project on public Kaggle data. Corporación Favorita did not commission it.
+
+---
+
+## For the reviewer: start here
+
+Nothing needs to be installed or run to review this work. Every link below opens in the
+browser.
+
+**The result in one line.** The demand forecaster scores MASE 0.399 against a target of
+0.90, and fails the Module 1 fairness limit of 0.15 on all three store groupings. It is
+registered but blocked from release.
+
+| What you want to see | Open this |
+|---|---|
+| How the models were built and tuned | [`src/models/train.py`](src/models/train.py) |
+| The explainability work, with charts and outputs already rendered | [`notebooks/04_shap_analysis.ipynb`](notebooks/04_shap_analysis.ipynb) |
+| The fairness assessment and the mitigation attempt | [`src/fairness/assess.py`](src/fairness/assess.py) |
+| Every number quoted in the written reports | [`reports/model_results.json`](reports/model_results.json), [`reports/fairness_metrics.json`](reports/fairness_metrics.json) |
+| The model card | [`model_card.md`](model_card.md) |
+| The prediction service | [`api/main.py`](api/main.py) |
+| Proof the service runs, with real requests and responses | [`reports/evidence/api_smoke_test.txt`](reports/evidence/api_smoke_test.txt) |
+| MLflow experiment tracking | [`reports/evidence/mlflow_runs.png`](reports/evidence/mlflow_runs.png) |
+| The model registry, with the release block recorded on the artefact | [`reports/evidence/mlflow_model_version.png`](reports/evidence/mlflow_model_version.png) |
+| The data pipeline from Module 3 | [`pipelines/favorita_flow.py`](pipelines/favorita_flow.py) |
+| The ethical commitments the work is held to | [`CHARTER.md`](CHARTER.md) |
+
+The written reports for Module 4, the Model Validation Report and the Fairness Metrics
+Report, are submitted separately through the course.
+
+### Model selection
+
+![Regression candidates against the Module 1 accuracy target](reports/figures/model_comparison.png)
+
+Eight candidate configurations across three model families, tuned on rolling-origin
+windows and scored once on the held-out sixteen days. LightGBM was selected, though its
+confidence interval overlaps the random forest's, so the choice rests on retraining cost
+and stability rather than on the headline.
+
+### The finding that blocks release
+
+![Error parity by store type and the gap against the Module 1 limit](reports/figures/fairness.png)
+
+Absolute error falls as stores get smaller. Scaled error rises. The model helps the
+smallest stores least, the gap is 0.216 against a limit of 0.15, and the bootstrap
+interval excludes the limit, so the failure is real rather than sampling noise. The
+stockout classifier is worse: it flags every day in the two smallest store formats and
+almost no day in type C.
+
+### What the model learned
+
+![Global SHAP feature importance](reports/figures/shap_bar.png)
+
+Day of week outranks every lag. Store type sits in the top six, which is the same
+attribute along which the model later fails error parity.
+
+---
 
 ## Why this exists
 Ordering runs on a rule that copies recent sales, so it carries no view of promotions,
