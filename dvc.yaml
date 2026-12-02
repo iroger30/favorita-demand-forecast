@@ -1,0 +1,17 @@
+stages:
+  ingest:
+    cmd: python -m src.ingest.load_raw
+    deps: [src/ingest/load_raw.py, data/raw]
+    outs: [data/interim/sales.parquet]
+  validate:
+    cmd: python -m src.ingest.validate
+    deps: [src/ingest/validate.py, data/interim/sales.parquet]
+    outs: [reports/validation_report.json]
+  features:
+    cmd: python -m src.features.build
+    deps: [src/features/build.py, data/interim/sales.parquet]
+    outs: [data/processed/features.parquet]
+  backtest:
+    cmd: python -m src.models.backtest
+    deps: [src/models/backtest.py, data/processed/features.parquet]
+    metrics: [reports/metrics.json]

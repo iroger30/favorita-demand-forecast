@@ -1,0 +1,52 @@
+# Pip equivalent of environment.yml.
+# Versions are the ones the Module 3 pipeline and the Module 4 models were actually
+# run against, not aspirational pins. If you change one, rerun tests/ before trusting
+# any number in reports/.
+
+# core
+pandas==3.0.5
+numpy==2.5.3
+pyarrow>=16.1
+scipy>=1.13
+statsmodels>=0.14
+scikit-learn==1.9.1
+lightgbm==4.7.0
+joblib==1.6.0
+matplotlib>=3.8
+
+# data acquisition, orchestration, quality
+kaggle>=1.6
+prefect>=3.0,<4.0
+great-expectations>=1.25,<2.0
+Faker>=25.0
+
+# modelling lifecycle (Module 4)
+mlflow==3.18.0
+skops>=0.11            # MLflow 3 serialises sklearn models through skops
+
+# explainability (Module 4)
+shap==0.54.1
+lime==0.2.0.1
+dice-ml==0.12
+
+# fairness (Module 4)
+fairlearn==0.15.0
+
+# serving (Module 4)
+fastapi==0.150.0
+uvicorn==0.54.0
+pydantic>=2.13
+
+# forecasting extras, dashboards, monitoring
+hierarchicalforecast>=0.4
+dvc>=3.51
+streamlit>=1.35
+evidently>=0.4
+
+# notebooks and tests
+jupyterlab>=4.2
+nbformat>=5.10
+nbconvert>=7.16
+ipykernel>=6.29
+pytest>=8.2
+pytest-cov>=5.0
