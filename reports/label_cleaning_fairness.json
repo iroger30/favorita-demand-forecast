@@ -1,0 +1,33 @@
+{
+ "rows_dropped_pct_by_type": {
+  "A": 3.33,
+  "B": 3.19,
+  "C": 3.06,
+  "D": 11.32,
+  "E": 10.29
+ },
+ "label_cleaning_comparison": {
+  "clean_labels": {
+   "overall_MASE": 0.3986,
+   "gap_type": 0.2159,
+   "by_type": {
+    "A": 0.3624,
+    "B": 0.3704,
+    "C": 0.4637,
+    "D": 0.5161,
+    "E": 0.5783
+   }
+  },
+  "stockouts_kept": {
+   "overall_MASE": 0.4288,
+   "gap_type": 0.2262,
+   "by_type": {
+    "A": 0.3944,
+    "B": 0.3959,
+    "C": 0.4798,
+    "D": 0.577,
+    "E": 0.6206
+   }
+  }
+ }
+}

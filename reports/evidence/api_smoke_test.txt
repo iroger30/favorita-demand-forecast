@@ -1,0 +1,16 @@
+Favorita demand forecast API, smoke test
+Run on 2026-12-01 19:57 UTC against models/demand_forecaster.joblib and models/stockout_classifier.joblib
+
+$ uvicorn api.main:app --port 8077
+
+$ curl -s localhost:8077/health
+{"status":"ok","regressor_loaded":true,"classifier_loaded":true}
+
+$ curl -s -X POST localhost:8077/predict -H 'content-type: application/json' -d '{store 36, GROCERY I, type A, Libertad}'
+{"forecast_units":24.01,"stockout_risk":0.4421,"store_nbr":36,"family":"GROCERY I","date":"2017-02-12","note":"Recommendation only. No order is released without planner review."}
+
+$ curl -s -X POST localhost:8077/predict -H 'content-type: application/json' -d '{store 15, EGGS, type E, Esmeraldas}'
+{"forecast_units":15.74,"stockout_risk":0.6931,"store_nbr":15,"family":"EGGS","date":"2017-02-12","note":"Recommendation only. No order is released without planner review."}
+
+$ curl -s -X POST localhost:8077/predict ... store_nbr 99, outside the valid range
+{"detail":[{"type":"less_than_equal","loc":["body","store_nbr"],"msg":"Input should be less than or equal to 54","input":99,"ctx":{"le":54}}]}

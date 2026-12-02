@@ -1,0 +1,12 @@
+{
+  "stage": "raw",
+  "suite": "favorita_sales_raw",
+  "expectations": 17,
+  "passed": 15,
+  "failed": 2,
+  "rows_checked": 318984,
+  "oil_null_share": 0.2737,
+  "oil_tolerance": 0.4,
+  "oil_within_tolerance": true,
+  "overall_success": false
+}

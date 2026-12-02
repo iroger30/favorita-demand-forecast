@@ -1,0 +1,320 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Favorita demand forecast",
+        "description": "Sixteen-day demand forecast and stockout risk for Corporacion Favorita stores. The model recommends and the planner decides, per the Module 1 Ethical AI Charter.",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/health": {
+            "get": {
+                "summary": "Health",
+                "operationId": "health_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": true,
+                                    "type": "object",
+                                    "title": "Response Health Health Get"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/predict": {
+            "post": {
+                "summary": "Predict",
+                "operationId": "predict_predict_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Row"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Prediction"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/predict/batch": {
+            "post": {
+                "summary": "Predict Batch",
+                "operationId": "predict_batch_predict_batch_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "items": {
+                                    "$ref": "#/components/schemas/Row"
+                                },
+                                "type": "array",
+                                "title": "Rows"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "$ref": "#/components/schemas/Prediction"
+                                    },
+                                    "type": "array",
+                                    "title": "Response Predict Batch Predict Batch Post"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "Prediction": {
+                "properties": {
+                    "forecast_units": {
+                        "type": "number",
+                        "title": "Forecast Units"
+                    },
+                    "stockout_risk": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Stockout Risk"
+                    },
+                    "store_nbr": {
+                        "type": "integer",
+                        "title": "Store Nbr"
+                    },
+                    "family": {
+                        "type": "string",
+                        "title": "Family"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date",
+                        "title": "Date"
+                    },
+                    "note": {
+                        "type": "string",
+                        "title": "Note"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "forecast_units",
+                    "stockout_risk",
+                    "store_nbr",
+                    "family",
+                    "date",
+                    "note"
+                ],
+                "title": "Prediction"
+            },
+            "Row": {
+                "properties": {
+                    "store_nbr": {
+                        "type": "integer",
+                        "maximum": 54.0,
+                        "minimum": 1.0,
+                        "title": "Store Nbr"
+                    },
+                    "family": {
+                        "type": "string",
+                        "title": "Family"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date",
+                        "title": "Date"
+                    },
+                    "onpromotion": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Onpromotion",
+                        "default": 0
+                    },
+                    "lag_16": {
+                        "type": "number",
+                        "title": "Lag 16"
+                    },
+                    "lag_17": {
+                        "type": "number",
+                        "title": "Lag 17"
+                    },
+                    "lag_23": {
+                        "type": "number",
+                        "title": "Lag 23"
+                    },
+                    "lag_30": {
+                        "type": "number",
+                        "title": "Lag 30"
+                    },
+                    "roll_mean_28": {
+                        "type": "number",
+                        "title": "Roll Mean 28"
+                    },
+                    "roll_std_28": {
+                        "type": "number",
+                        "title": "Roll Std 28"
+                    },
+                    "dcoilwtico": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Dcoilwtico"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "A",
+                            "B",
+                            "C",
+                            "D",
+                            "E"
+                        ],
+                        "title": "Type"
+                    },
+                    "city": {
+                        "type": "string",
+                        "title": "City"
+                    },
+                    "cluster": {
+                        "type": "integer",
+                        "maximum": 17.0,
+                        "minimum": 1.0,
+                        "title": "Cluster"
+                    },
+                    "is_holiday": {
+                        "type": "boolean",
+                        "title": "Is Holiday",
+                        "description": "Pass the national or local holiday flag for this date. The service cannot look it up, so a caller that omits it gets a forecast that treats the day as ordinary trading.",
+                        "default": false
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "store_nbr",
+                    "family",
+                    "date",
+                    "lag_16",
+                    "lag_17",
+                    "lag_23",
+                    "lag_30",
+                    "roll_mean_28",
+                    "roll_std_28",
+                    "type",
+                    "city",
+                    "cluster"
+                ],
+                "title": "Row"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "type": {
+                        "type": "string",
+                        "title": "Error Type"
+                    },
+                    "input": {
+                        "title": "Input"
+                    },
+                    "ctx": {
+                        "type": "object",
+                        "title": "Context"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                ],
+                "title": "ValidationError"
+            }
+        }
+    }
+}

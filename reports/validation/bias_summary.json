@@ -1,0 +1,31 @@
+{
+  "type": {
+    "gap": 0.0791,
+    "within_threshold": true,
+    "worst_group": "E",
+    "worst_rate": 0.8115,
+    "best_group": "A",
+    "best_rate": 0.8905,
+    "groups": 5
+  },
+  "cluster": {
+    "gap": 0.1233,
+    "within_threshold": false,
+    "worst_group": "11",
+    "worst_rate": 0.7961,
+    "best_group": "8",
+    "best_rate": 0.9194,
+    "groups": 16
+  },
+  "city": {
+    "gap": 0.0949,
+    "within_threshold": true,
+    "worst_group": "Babahoyo",
+    "worst_rate": 0.8168,
+    "best_group": "Guayaquil",
+    "best_rate": 0.9116,
+    "groups": 19
+  },
+  "threshold": 0.1,
+  "overall_pass": false
+}

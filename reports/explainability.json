@@ -1,0 +1,85 @@
+{
+  "model": "models/demand_forecaster.joblib",
+  "rows_explained": 4000,
+  "top_features": [
+    {
+      "feature": "dayofweek",
+      "mean_abs_shap": 3.985999501866816
+    },
+    {
+      "feature": "lag_30",
+      "mean_abs_shap": 3.7659917304075243
+    },
+    {
+      "feature": "lag_23",
+      "mean_abs_shap": 3.0731858211983187
+    },
+    {
+      "feature": "lag_17",
+      "mean_abs_shap": 3.0254484799512373
+    },
+    {
+      "feature": "type_A",
+      "mean_abs_shap": 2.9487734786743567
+    },
+    {
+      "feature": "lag_16",
+      "mean_abs_shap": 2.762302417594508
+    },
+    {
+      "feature": "dcoilwtico",
+      "mean_abs_shap": 1.199252028330603
+    },
+    {
+      "feature": "onpromotion",
+      "mean_abs_shap": 1.105451357574946
+    }
+  ],
+  "local_case": {
+    "date": "2017-01-26",
+    "store_nbr": 45,
+    "family": "EGGS",
+    "actual": 0.0,
+    "predicted": 125.53341268114451,
+    "base_value": 24.664427602563666,
+    "abs_error": 125.53341268114451
+  },
+  "lime": {
+    "explanation": [
+      [
+        "is_holiday <= 0.00",
+        -15.783582296705376
+      ],
+      [
+        "lag_30 > 30.76",
+        10.737499754064231
+      ],
+      [
+        "0.00 < type_A <= 1.00",
+        10.465217829356263
+      ],
+      [
+        "lag_23 > 30.98",
+        9.096227987195965
+      ],
+      [
+        "family_EGGS > 0.00",
+        8.876831523950056
+      ],
+      [
+        "family_CELEBRATION <= 0.00",
+        -7.302079843459016
+      ],
+      [
+        "lag_16 > 30.78",
+        6.64213499521099
+      ],
+      [
+        "is_payday <= 0.00",
+        -6.496462161692
+      ]
+    ],
+    "local_r2": 0.45668025508149124,
+    "intercept": 44.800816063526824
+  }
+}
