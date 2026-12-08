@@ -1,0 +1,60 @@
+Favorita demand forecast service, demonstration run
+Target http://localhost:8000   2026-12-08 12:32 UTC
+====================================================================
+
+1. Is the service up, and are both models loaded?
+$ curl -s -X GET http://localhost:8000/health
+HTTP 200
+{
+  "status": "ok",
+  "regressor_loaded": true,
+  "classifier_loaded": true
+}
+
+2. A forecast for a large store, type A, Libertad
+$ curl -s -X POST http://localhost:8000/predict -d '<payload>'
+HTTP 200
+{
+  "forecast_units": 24.01,
+  "stockout_risk": 0.4421,
+  "store_nbr": 36,
+  "family": "GROCERY I",
+  "date": "2017-02-12",
+  "note": "Recommendation only. No order is released without planner review."
+}
+
+3. The same date for a small store, type E, Esmeraldas
+$ curl -s -X POST http://localhost:8000/predict -d '<payload>'
+HTTP 200
+{
+  "forecast_units": 15.74,
+  "stockout_risk": 0.6931,
+  "store_nbr": 15,
+  "family": "EGGS",
+  "date": "2017-02-12",
+  "note": "Recommendation only. No order is released without planner review."
+}
+
+4. A store number outside the estate, which the service should refuse
+$ curl -s -X POST http://localhost:8000/predict -d '<payload>'
+HTTP 422
+{
+  "detail": [
+    {
+      "type": "less_than_equal",
+      "loc": [
+        "body",
+        "store_nbr"
+      ],
+      "msg": "Input should be less than or equal to 54",
+      "input": 99,
+      "ctx": {
+        "le": 54
+      }
+    }
+  ]
+}
+
+Read the two forecasts together with the fairness report. The service returns a
+number for both stores with equal confidence, and the model is measurably less
+accurate for the smaller one. The planner review step exists for that reason.

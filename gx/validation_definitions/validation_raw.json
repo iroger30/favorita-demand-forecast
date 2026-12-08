@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "6fd71a59-1ce1-43b2-9991-28ee27e5b8e2",
+      "name": "train_raw"
+    },
+    "batch_definition": {
+      "id": "1add09df-78b1-4c89-9faf-54628fdfc794",
+      "name": "whole"
+    },
+    "datasource": {
+      "id": "644d639c-37dc-4076-89a4-04a81b7958b8",
+      "name": "favorita"
+    }
+  },
+  "id": "a92d28b4-36ec-47b5-9697-5afe0e9bcb22",
+  "name": "validation_raw",
+  "suite": {
+    "id": "419815ee-34f3-4f19-9e89-f19852b4cfdf",
+    "name": "favorita_sales_raw"
+  }
+}

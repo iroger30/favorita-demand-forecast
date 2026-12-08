@@ -1,0 +1,228 @@
+{
+  "expectations": [
+    {
+      "id": "aabefd4e-f726-4834-a865-09a5ce21dd89",
+      "kwargs": {
+        "column": "id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "915eca45-924e-4ac9-a40a-ecf32d71e4a0",
+      "kwargs": {
+        "column": "date"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "3cb98bd7-e09d-44ca-a027-8bf6f2f66cea",
+      "kwargs": {
+        "column": "store_nbr"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "2dbedfd7-2154-4ae7-b511-d9c1eafb9f04",
+      "kwargs": {
+        "column": "family"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "c3a1f223-4d81-4dbf-bea8-c2c4116448b3",
+      "kwargs": {
+        "column": "sales"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "7742c747-386f-4aca-942f-1c2bbb032916",
+      "kwargs": {
+        "column": "onpromotion"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "1f5b0eaf-866e-4fa0-aaf5-7a288b72f6dc",
+      "kwargs": {
+        "column": "date"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "c346cd5b-8974-4c65-98a4-4e53a5cc9fdb",
+      "kwargs": {
+        "column": "store_nbr"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "d77edc5b-3e21-4627-a9b0-015270c841ad",
+      "kwargs": {
+        "column": "family"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "81282086-8355-4dc5-9201-6cd176a63610",
+      "kwargs": {
+        "column": "sales"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f6aa68dc-f389-4dd4-a52e-ecb5a0b1e226",
+      "kwargs": {
+        "column": "sales",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "a778309f-9382-4cea-b4dc-d0a9d3ae0923",
+      "kwargs": {
+        "column": "onpromotion",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "75c1ac31-adc1-4adc-876f-47669702e56f",
+      "kwargs": {
+        "column": "store_nbr",
+        "value_set": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "c7cb752c-9c2b-4595-b85d-1682070ef594",
+      "kwargs": {
+        "column": "family",
+        "regex": "^[A-Z0-9 ,/&.'-]+$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "756b95f9-cb15-4907-9ea3-6e4ed6584d81",
+      "kwargs": {
+        "column_list": [
+          "date",
+          "store_nbr",
+          "family"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "4a3c165c-ca59-4d44-bfa4-ef963a75f537",
+      "kwargs": {
+        "min_value": 5000
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "e1fd757b-e0b8-4c94-83bb-49f2f9a91a28",
+      "kwargs": {
+        "column": "family",
+        "max_value": 40,
+        "min_value": 20
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_unique_value_count_to_be_between"
+    }
+  ],
+  "id": "b6f05c7c-2de5-48a9-a293-140899e23fb3",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "favorita_sales_clean",
+  "notes": null
+}
