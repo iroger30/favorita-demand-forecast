@@ -168,6 +168,31 @@ is what demographic parity and equalised odds need in order to mean anything her
 | Evidence: API transcript, OpenAPI schema, MLflow screenshots | `reports/evidence/` |
 | MLflow tracking store, so the runs can be reopened | `mlflow.db` |
 
+## The stakeholder dashboard (Module 5)
+
+A Streamlit application that presents the Module 4 findings to a non-technical audience:
+headline accuracy, a what-if forecast anyone can change, what drives the forecast in plain
+language, and a fairness and compliance panel measured against the Module 1 limits.
+
+| Artefact | Path |
+|---|---|
+| Dashboard application | [`dashboard/app.py`](dashboard/app.py) |
+| Precomputed data bundle it reads | [`dashboard/data/`](dashboard/data/test_window.parquet) |
+| Dependencies for Streamlit Cloud | [`dashboard/requirements.txt`](dashboard/requirements.txt) |
+| Business charts used in the deck | [`src/models/slide_figures.py`](src/models/slide_figures.py) |
+| API demonstration script | [`scripts/api_demo.py`](scripts/api_demo.py) |
+| Transcript of a real API run | [`reports/evidence/api_demo_output.txt`](reports/evidence/api_demo_output.txt) |
+
+```bash
+streamlit run dashboard/app.py          # local
+python -m src.models.slide_figures      # regenerate the deck charts
+python scripts/api_demo.py              # with the service running on port 8000
+```
+
+To deploy: push to GitHub, then on share.streamlit.io create an app from this repository
+with main file path `dashboard/app.py`. The data bundle under `dashboard/data/` is
+committed so the app starts without running the pipeline first.
+
 The tracking store is committed so a reviewer can open `mlflow ui --backend-store-uri sqlite:///mlflow.db`
 and see all thirty-one runs with their parameters and metrics. The logged model artefacts live in
 `mlruns/`, which is not committed; rerun `python -m src.models.train` to regenerate them.
