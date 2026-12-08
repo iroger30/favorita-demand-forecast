@@ -1,0 +1,54 @@
+{
+  "method": "bisection over actionable features; DiCE attempted for cross-check",
+  "lift_sought": 1.25,
+  "actionable_features": [
+    "onpromotion"
+  ],
+  "caveat": "Counterfactuals on lag features describe the model, not an action. Nobody can decide to have sold more last week, so the search is restricted to the promotion count, which a planner controls.",
+  "cases": [
+    {
+      "found": true,
+      "feature": "onpromotion",
+      "from": 0,
+      "to": 5,
+      "baseline_prediction": 1.0368094672950376,
+      "counterfactual_prediction": 1.3892221598185215,
+      "target": 1.2960118341187972,
+      "store_nbr": 5,
+      "family": "HOME AND KITCHEN I",
+      "date": "2017-01-18",
+      "store_type": "E"
+    },
+    {
+      "found": true,
+      "feature": "onpromotion",
+      "from": 0,
+      "to": 26,
+      "baseline_prediction": 1.0811145361316785,
+      "counterfactual_prediction": 1.3812716148415611,
+      "target": 1.3513931701645983,
+      "store_nbr": 23,
+      "family": "HOME AND KITCHEN I",
+      "date": "2017-01-25",
+      "store_type": "E"
+    },
+    {
+      "found": true,
+      "feature": "onpromotion",
+      "from": 0,
+      "to": 26,
+      "baseline_prediction": 1.0811145361316785,
+      "counterfactual_prediction": 1.3896034497127734,
+      "target": 1.3513931701645983,
+      "store_nbr": 23,
+      "family": "HOME AND KITCHEN I",
+      "date": "2017-01-18",
+      "store_type": "E"
+    }
+  ],
+  "dice": {
+    "library": "dice-ml",
+    "error": "('Feature', 'lag_16', 'has a value outside the dataset.')",
+    "fallback": "bisection search over the actionable feature, reported above"
+  }
+}

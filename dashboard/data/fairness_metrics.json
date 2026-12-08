@@ -1,0 +1,619 @@
+{
+  "protected_attributes": {
+    "human_attributes_present": false,
+    "statement": "This dataset holds no person. There is no age, gender or race to test, and the Module 3 datasheet records that. The unit of fairness is the store and the community it serves, as Module 1 committed and Module 2 set out.",
+    "attributes_used": {
+      "type": "store size, A largest to E smallest",
+      "cluster": "commercial profile",
+      "city": "the community served, the closest proxy to a protected attribute here"
+    }
+  },
+  "thresholds": {
+    "error_parity_mase_gap": 0.15,
+    "demographic_parity_difference": 0.1,
+    "disparate_impact_ratio_floor": 0.8
+  },
+  "regression_error_parity": {
+    "type": {
+      "table": [
+        {
+          "group": "A",
+          "MAE": 6.995033838553441,
+          "rows": 6177.0,
+          "MASE": 0.362431900323659
+        },
+        {
+          "group": "B",
+          "MAE": 4.891867181030941,
+          "rows": 4600.0,
+          "MASE": 0.37040552520789255
+        },
+        {
+          "group": "C",
+          "MAE": 3.4071931670181925,
+          "rows": 6654.0,
+          "MASE": 0.4637361266979313
+        },
+        {
+          "group": "D",
+          "MAE": 2.6366225889365036,
+          "rows": 2730.0,
+          "MASE": 0.5161289806808644
+        },
+        {
+          "group": "E",
+          "MAE": 2.0256911778220865,
+          "rows": 1907.0,
+          "MASE": 0.578254374616207
+        }
+      ],
+      "mase_gap": 0.2158,
+      "within_limit": false,
+      "gap_ci_low": 0.1889,
+      "gap_ci_high": 0.2494,
+      "gap_ci_excludes_limit": true,
+      "worst_group": "E",
+      "best_group": "A"
+    },
+    "cluster": {
+      "table": [
+        {
+          "group": 1,
+          "MAE": 7.2893567190187465,
+          "rows": 791.0,
+          "MASE": 0.34362543297451537
+        },
+        {
+          "group": 2,
+          "MAE": 3.797289183677433,
+          "rows": 1219.0,
+          "MASE": 0.41063399406796497
+        },
+        {
+          "group": 3,
+          "MAE": 4.170446019245808,
+          "rows": 1197.0,
+          "MASE": 0.42449540051716683
+        },
+        {
+          "group": 4,
+          "MAE": 5.064276342428902,
+          "rows": 1992.0,
+          "MASE": 0.39489422171974803
+        },
+        {
+          "group": 5,
+          "MAE": 4.947942790977259,
+          "rows": 381.0,
+          "MASE": 0.3827417574362778
+        },
+        {
+          "group": 6,
+          "MAE": 5.029414887660849,
+          "rows": 1734.0,
+          "MASE": 0.36146627704115736
+        },
+        {
+          "group": 7,
+          "MAE": 5.609640303588474,
+          "rows": 1305.0,
+          "MASE": 0.40546628198701923
+        },
+        {
+          "group": 8,
+          "MAE": 3.777152746482888,
+          "rows": 825.0,
+          "MASE": 0.4223175348487757
+        },
+        {
+          "group": 9,
+          "MAE": 3.944220860433611,
+          "rows": 1257.0,
+          "MASE": 0.4370966259351376
+        },
+        {
+          "group": 10,
+          "MAE": 2.44696717856379,
+          "rows": 1066.0,
+          "MASE": 0.5157409269868881
+        },
+        {
+          "group": 11,
+          "MAE": 2.302527288560076,
+          "rows": 777.0,
+          "MASE": 0.5246558049708205
+        },
+        {
+          "group": 13,
+          "MAE": 4.966521955056412,
+          "rows": 1266.0,
+          "MASE": 0.3986139709589625
+        },
+        {
+          "group": 14,
+          "MAE": 4.659759495218977,
+          "rows": 2193.0,
+          "MASE": 0.3813253975787976
+        },
+        {
+          "group": 15,
+          "MAE": 4.583058980247747,
+          "rows": 2044.0,
+          "MASE": 0.3978257562260264
+        },
+        {
+          "group": 16,
+          "MAE": 4.608518594263865,
+          "rows": 1704.0,
+          "MASE": 0.3857366241147869
+        },
+        {
+          "group": 17,
+          "MAE": 4.2481799377797405,
+          "rows": 2317.0,
+          "MASE": 0.42149977003805084
+        }
+      ],
+      "mase_gap": 0.181,
+      "within_limit": false,
+      "gap_ci_low": 0.1553,
+      "gap_ci_high": 0.2365,
+      "gap_ci_excludes_limit": true,
+      "worst_group": "11",
+      "best_group": "1"
+    },
+    "city": {
+      "table": [
+        {
+          "group": "Ambato",
+          "MAE": 3.7091273560491955,
+          "rows": 805.0,
+          "MASE": 0.38819235895710585
+        },
+        {
+          "group": "Babahoyo",
+          "MAE": 2.716489600228554,
+          "rows": 1075.0,
+          "MASE": 0.5317828185629712
+        },
+        {
+          "group": "Cayambe",
+          "MAE": 6.171747395114367,
+          "rows": 876.0,
+          "MASE": 0.3742951375125852
+        },
+        {
+          "group": "Cuenca",
+          "MAE": 2.7262021554239535,
+          "rows": 1206.0,
+          "MASE": 0.4871163076470935
+        },
+        {
+          "group": "El Carmen",
+          "MAE": 6.045991736219547,
+          "rows": 1691.0,
+          "MASE": 0.4026857352938937
+        },
+        {
+          "group": "Esmeraldas",
+          "MAE": 3.4875784233326454,
+          "rows": 1965.0,
+          "MASE": 0.45589727486098064
+        },
+        {
+          "group": "Guaranda",
+          "MAE": 4.450168321215173,
+          "rows": 1703.0,
+          "MASE": 0.3911478088855578
+        },
+        {
+          "group": "Guayaquil",
+          "MAE": 3.519588589886702,
+          "rows": 410.0,
+          "MASE": 0.48613282216500187
+        },
+        {
+          "group": "Ibarra",
+          "MAE": 5.090004507041425,
+          "rows": 1188.0,
+          "MASE": 0.36980898639990106
+        },
+        {
+          "group": "Libertad",
+          "MAE": 5.897317372914592,
+          "rows": 2123.0,
+          "MASE": 0.36983098354467436
+        },
+        {
+          "group": "Loja",
+          "MAE": 3.419020103171453,
+          "rows": 882.0,
+          "MASE": 0.3887341636859378
+        },
+        {
+          "group": "Machala",
+          "MAE": 6.715277497025815,
+          "rows": 391.0,
+          "MASE": 0.31315291304049225
+        },
+        {
+          "group": "Manta",
+          "MAE": 4.185789383262008,
+          "rows": 1602.0,
+          "MASE": 0.41204807915500946
+        },
+        {
+          "group": "Puyo",
+          "MAE": 4.733379360752811,
+          "rows": 861.0,
+          "MASE": 0.36242914537382825
+        },
+        {
+          "group": "Quevedo",
+          "MAE": 5.56635915756749,
+          "rows": 1239.0,
+          "MASE": 0.3732732093563018
+        },
+        {
+          "group": "Quito",
+          "MAE": 4.811995158121618,
+          "rows": 1244.0,
+          "MASE": 0.41080399186172367
+        },
+        {
+          "group": "Riobamba",
+          "MAE": 3.4964954358692673,
+          "rows": 818.0,
+          "MASE": 0.42240367009463187
+        },
+        {
+          "group": "Salinas",
+          "MAE": 4.388077579704276,
+          "rows": 1176.0,
+          "MASE": 0.40758308150069184
+        },
+        {
+          "group": "Santo Domingo",
+          "MAE": 3.507854989458644,
+          "rows": 813.0,
+          "MASE": 0.47556354636994413
+        }
+      ],
+      "mase_gap": 0.2186,
+      "within_limit": false,
+      "gap_ci_low": 0.1723,
+      "gap_ci_high": 0.2709,
+      "gap_ci_excludes_limit": true,
+      "worst_group": "Babahoyo",
+      "best_group": "Machala"
+    }
+  },
+  "classification_fairness": {
+    "type": {
+      "by_group": [
+        {
+          "group": "A",
+          "selection_rate": 0.023712311557788943,
+          "recall": 0.041884816753926704,
+          "false_positive_rate": 0.02315039663266958,
+          "true_positive_rate": 0.041884816753926704
+        },
+        {
+          "group": "B",
+          "selection_rate": 0.018081259306530525,
+          "recall": 0.07920792079207921,
+          "false_positive_rate": 0.016739130434782607,
+          "true_positive_rate": 0.07920792079207921
+        },
+        {
+          "group": "C",
+          "selection_rate": 0.0011742257448994569,
+          "recall": 0.0,
+          "false_positive_rate": 0.0012022843402464682,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": "D",
+          "selection_rate": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "true_positive_rate": 1.0
+        },
+        {
+          "group": "E",
+          "selection_rate": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "true_positive_rate": 1.0
+        }
+      ],
+      "demographic_parity_difference": 0.9988,
+      "equalized_odds_difference": 1.0,
+      "disparate_impact_ratio": 0.0012,
+      "passes_dp": false,
+      "passes_di": false
+    },
+    "cluster": {
+      "by_group": [
+        {
+          "group": 1,
+          "selection_rate": 0.0231990231990232,
+          "recall": 0.03571428571428571,
+          "false_positive_rate": 0.022756005056890013,
+          "true_positive_rate": 0.03571428571428571
+        },
+        {
+          "group": 2,
+          "selection_rate": 0.009693053311793215,
+          "recall": 0.0,
+          "false_positive_rate": 0.009844134536505332,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": 3,
+          "selection_rate": 0.3672182821118991,
+          "recall": 0.7083333333333334,
+          "false_positive_rate": 0.3467000835421888,
+          "true_positive_rate": 0.7083333333333334
+        },
+        {
+          "group": 4,
+          "selection_rate": 0.2276462058965684,
+          "recall": 0.6493506493506493,
+          "false_positive_rate": 0.2113453815261044,
+          "true_positive_rate": 0.6493506493506493
+        },
+        {
+          "group": 5,
+          "selection_rate": 0.005037783375314861,
+          "recall": 0.0,
+          "false_positive_rate": 0.005249343832020997,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": 6,
+          "selection_rate": 0.028953229398663696,
+          "recall": 0.11290322580645161,
+          "false_positive_rate": 0.025951557093425604,
+          "true_positive_rate": 0.11290322580645161
+        },
+        {
+          "group": 7,
+          "selection_rate": 0.010471204188481676,
+          "recall": 0.0625,
+          "false_positive_rate": 0.009195402298850575,
+          "true_positive_rate": 0.0625
+        },
+        {
+          "group": 8,
+          "selection_rate": 0.5170842824601367,
+          "recall": 0.7924528301886793,
+          "false_positive_rate": 0.4993939393939394,
+          "true_positive_rate": 0.7924528301886793
+        },
+        {
+          "group": 9,
+          "selection_rate": 0.0015503875968992248,
+          "recall": 0.0,
+          "false_positive_rate": 0.0015910898965791568,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": 10,
+          "selection_rate": 0.660377358490566,
+          "recall": 0.87,
+          "false_positive_rate": 0.6407129455909943,
+          "true_positive_rate": 0.87
+        },
+        {
+          "group": 11,
+          "selection_rate": 1.0,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "true_positive_rate": 1.0
+        },
+        {
+          "group": 13,
+          "selection_rate": 0.005372217958557176,
+          "recall": 0.0,
+          "false_positive_rate": 0.005529225908372828,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": 14,
+          "selection_rate": 0.2109851787271142,
+          "recall": 0.5346534653465347,
+          "false_positive_rate": 0.19607843137254902,
+          "true_positive_rate": 0.5346534653465347
+        },
+        {
+          "group": 15,
+          "selection_rate": 0.43051006083294335,
+          "recall": 0.7956989247311828,
+          "false_positive_rate": 0.41389432485322897,
+          "true_positive_rate": 0.7956989247311828
+        },
+        {
+          "group": 16,
+          "selection_rate": 0.24042792792792791,
+          "recall": 0.5833333333333334,
+          "false_positive_rate": 0.22593896713615025,
+          "true_positive_rate": 0.5833333333333334
+        },
+        {
+          "group": 17,
+          "selection_rate": 0.1853537443111295,
+          "recall": 0.5,
+          "false_positive_rate": 0.17177384548985758,
+          "true_positive_rate": 0.5
+        }
+      ],
+      "demographic_parity_difference": 0.9984,
+      "equalized_odds_difference": 1.0,
+      "disparate_impact_ratio": 0.0016,
+      "passes_dp": false,
+      "passes_di": false
+    },
+    "city": {
+      "by_group": [
+        {
+          "group": "Ambato",
+          "selection_rate": 0.5835240274599542,
+          "recall": 0.8260869565217391,
+          "false_positive_rate": 0.5627329192546584,
+          "true_positive_rate": 0.8260869565217391
+        },
+        {
+          "group": "Babahoyo",
+          "selection_rate": 0.6652542372881356,
+          "recall": 0.819047619047619,
+          "false_positive_rate": 0.6502325581395348,
+          "true_positive_rate": 0.819047619047619
+        },
+        {
+          "group": "Cayambe",
+          "selection_rate": 0.002224694104560623,
+          "recall": 0.0,
+          "false_positive_rate": 0.00228310502283105,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": "Cuenca",
+          "selection_rate": 0.6433070866141732,
+          "recall": 0.828125,
+          "false_positive_rate": 0.6334991708126037,
+          "true_positive_rate": 0.828125
+        },
+        {
+          "group": "El Carmen",
+          "selection_rate": 0.0034110289937464467,
+          "recall": 0.0,
+          "false_positive_rate": 0.0035481963335304554,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": "Esmeraldas",
+          "selection_rate": 0.20602526724975703,
+          "recall": 0.5376344086021505,
+          "false_positive_rate": 0.19033078880407125,
+          "true_positive_rate": 0.5376344086021505
+        },
+        {
+          "group": "Guaranda",
+          "selection_rate": 0.004616272360069244,
+          "recall": 0.0,
+          "false_positive_rate": 0.004697592483852026,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": "Guayaquil",
+          "selection_rate": 0.0,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": "Ibarra",
+          "selection_rate": 0.013843648208469055,
+          "recall": 0.025,
+          "false_positive_rate": 0.013468013468013467,
+          "true_positive_rate": 0.025
+        },
+        {
+          "group": "Libertad",
+          "selection_rate": 0.026511627906976743,
+          "recall": 0.037037037037037035,
+          "false_positive_rate": 0.0263777673104098,
+          "true_positive_rate": 0.037037037037037035
+        },
+        {
+          "group": "Loja",
+          "selection_rate": 0.5151515151515151,
+          "recall": 0.8571428571428571,
+          "false_positive_rate": 0.4988662131519274,
+          "true_positive_rate": 0.8571428571428571
+        },
+        {
+          "group": "Machala",
+          "selection_rate": 0.00975609756097561,
+          "recall": 0.05263157894736842,
+          "false_positive_rate": 0.0076726342710997444,
+          "true_positive_rate": 0.05263157894736842
+        },
+        {
+          "group": "Manta",
+          "selection_rate": 0.5272305909617613,
+          "recall": 0.7741935483870968,
+          "false_positive_rate": 0.5081148564294632,
+          "true_positive_rate": 0.7741935483870968
+        },
+        {
+          "group": "Puyo",
+          "selection_rate": 0.002280501710376283,
+          "recall": 0.0,
+          "false_positive_rate": 0.0023228803716608595,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": "Quevedo",
+          "selection_rate": 0.3467680608365019,
+          "recall": 0.6578947368421053,
+          "false_positive_rate": 0.327683615819209,
+          "true_positive_rate": 0.6578947368421053
+        },
+        {
+          "group": "Quito",
+          "selection_rate": 0.011746280344557557,
+          "recall": 0.0,
+          "false_positive_rate": 0.012057877813504822,
+          "true_positive_rate": 0.0
+        },
+        {
+          "group": "Riobamba",
+          "selection_rate": 0.5063437139561707,
+          "recall": 0.7959183673469388,
+          "false_positive_rate": 0.4889975550122249,
+          "true_positive_rate": 0.7959183673469388
+        },
+        {
+          "group": "Salinas",
+          "selection_rate": 0.3651821862348178,
+          "recall": 0.7457627118644068,
+          "false_positive_rate": 0.3460884353741497,
+          "true_positive_rate": 0.7457627118644068
+        },
+        {
+          "group": "Santo Domingo",
+          "selection_rate": 0.0,
+          "recall": 0.0,
+          "false_positive_rate": 0.0,
+          "true_positive_rate": 0.0
+        }
+      ],
+      "demographic_parity_difference": 0.6653,
+      "equalized_odds_difference": 0.8571,
+      "disparate_impact_ratio": 0.0,
+      "passes_dp": false,
+      "passes_di": false
+    }
+  },
+  "mitigation": {
+    "attribute": "type",
+    "constraint": "equalized_odds",
+    "before": {
+      "f1": 0.1624525916561315,
+      "recall": 0.541622760800843,
+      "equalized_odds_difference": 1.0,
+      "demographic_parity_difference": 0.9988257742551006
+    },
+    "after": {
+      "f1": 0.08177941299439752,
+      "recall": 0.5152792413066386,
+      "equalized_odds_difference": 0.15558628864960977,
+      "demographic_parity_difference": 0.026794518269111056
+    },
+    "applied": true,
+    "note": null,
+    "trade_off": "A group-specific threshold buys parity with overall F1 and means two stores with the same risk score get different warnings. That is a decision for the Data and AI Review Board, not for the modeller."
+  }
+}

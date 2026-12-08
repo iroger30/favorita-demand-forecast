@@ -1,0 +1,52 @@
+{
+  "baseline": {
+    "MAE": 4.506223904782008,
+    "RMSE": 6.850287760601785,
+    "R2": 0.9041182253198764,
+    "MASE": 0.3985957186230312
+  },
+  "scenarios": {
+    "promotion_minus_10": {
+      "description": "promotion count misreported by 10",
+      "mean_abs_change_units": 0.2691116190978985,
+      "median_pct_change": 0.0,
+      "MASE": 0.3994221232947068,
+      "MASE_delta": 0.0008,
+      "MAE": 4.515566615484954
+    },
+    "promotion_plus_10": {
+      "description": "promotion count misreported by 10",
+      "mean_abs_change_units": 2.469876405034889,
+      "median_pct_change": 10.063595025432832,
+      "MASE": 0.476229800742844,
+      "MASE_delta": 0.0776,
+      "MAE": 5.383896544826005
+    },
+    "stale_feed_one_day": {
+      "description": "sales feed one day behind, so lag_16 carries lag_17",
+      "mean_abs_change_units": 0.9389400855163701,
+      "median_pct_change": 2.242037313706901,
+      "MASE": 0.41889602848631013,
+      "MASE_delta": 0.0203,
+      "MAE": 4.735723965385779
+    },
+    "oil_feed_missing": {
+      "description": "oil price feed drops and falls back to the median",
+      "mean_abs_change_units": 3.052581439809584,
+      "median_pct_change": 12.188401390776663,
+      "MASE": 0.4694745195706709,
+      "MASE_delta": 0.0709,
+      "MAE": 5.307526408170424
+    },
+    "rolling_mean_plus_10pct": {
+      "description": "recent average overstated by a tenth",
+      "mean_abs_change_units": 0.0268856482737502,
+      "median_pct_change": 0.0,
+      "MASE": 0.39837997582439016,
+      "MASE_delta": -0.0002,
+      "MAE": 4.503784878693421
+    }
+  },
+  "most_sensitive_to": "promotion_plus_10",
+  "reading": "The forecast should move when a real driver moves and stay still when a feed glitches. A large swing on the stale-feed scenario would mean the model is leaning on one lag rather than on the pattern."
+}
